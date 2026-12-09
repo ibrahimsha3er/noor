@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       locale: isAr ? "ar_EG" : "en_US",
       type: "website",
     },
-    icons: { icon: "/icon.svg" },
+    icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
     robots: { index: true, follow: true },
   };
 }
