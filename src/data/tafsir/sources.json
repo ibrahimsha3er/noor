@@ -1,0 +1,225 @@
+{
+  "generatedAt": "2026-12-08T19:38:11.507Z",
+  "source": {
+    "catalogue": "https://api.quran.com/api/v4/resources/tafsirs?language=ar",
+    "text": "https://api.quran.com/api/v4/tafsirs/{id}/by_ayah/{surah}:{ayah}",
+    "note": "Every tafsir shown in the app is fetched from this endpoint at request time; nothing is stored or paraphrased."
+  },
+  "samples": [
+    "1:1",
+    "2:255",
+    "112:1"
+  ],
+  "sources": [
+    {
+      "id": 169,
+      "name": "Ibn Kathir (Abridged)",
+      "originalName": "Ibn Kathir (Abridged)",
+      "author": "Hafiz Ibn Kathir",
+      "language": "english",
+      "verifiedSamples": [
+        {
+          "key": "1:1",
+          "chars": 51241
+        },
+        {
+          "key": "2:255",
+          "chars": 14549
+        },
+        {
+          "key": "112:1",
+          "chars": 13480
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "name": "تفسير البغوي",
+      "originalName": "Tafseer Al-Baghawi",
+      "author": "Baghawy",
+      "language": "arabic",
+      "verifiedSamples": [
+        {
+          "key": "1:1",
+          "chars": 4240
+        },
+        {
+          "key": "2:255",
+          "chars": 6358
+        },
+        {
+          "key": "112:1",
+          "chars": 816
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "التفسير الميسر",
+      "originalName": "Tafsir Muyassar",
+      "author": "مجمع الملك فهد لطباعة المصحف الشريف",
+      "language": "arabic",
+      "verifiedSamples": [
+        {
+          "key": "1:1",
+          "chars": 312
+        },
+        {
+          "key": "2:255",
+          "chars": 688
+        },
+        {
+          "key": "112:1",
+          "chars": 91
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "name": "التفسير الوسيط",
+      "originalName": "Al-Tafsir al-Wasit (Tantawi)",
+      "author": "Waseet",
+      "language": "arabic",
+      "verifiedSamples": [
+        {
+          "key": "1:1",
+          "chars": 4076
+        },
+        {
+          "key": "2:255",
+          "chars": 8394
+        },
+        {
+          "key": "112:1",
+          "chars": 941
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "name": "تفسير القرطبي",
+      "originalName": "Al-Qurtubi",
+      "author": "Qurtubi",
+      "language": "arabic",
+      "verifiedSamples": [
+        {
+          "key": "1:1",
+          "chars": 33240
+        },
+        {
+          "key": "2:255",
+          "chars": 17651
+        },
+        {
+          "key": "112:1",
+          "chars": 751
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "تفسير الطبري",
+      "originalName": "Tafsir al-Tabari",
+      "author": "Tabari",
+      "language": "arabic",
+      "verifiedSamples": [
+        {
+          "key": "1:1",
+          "chars": 24944
+        },
+        {
+          "key": "2:255",
+          "chars": 34607
+        },
+        {
+          "key": "112:1",
+          "chars": 3746
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "تفسير ابنِ كثير",
+      "originalName": "Tafsir Ibn Kathir",
+      "author": "Hafiz Ibn Kathir",
+      "language": "arabic",
+      "verifiedSamples": [
+        {
+          "key": "1:1",
+          "chars": 37071
+        },
+        {
+          "key": "2:255",
+          "chars": 21392
+        },
+        {
+          "key": "112:1",
+          "chars": 18147
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "name": "تفسير السعدي",
+      "originalName": "السعدي Al-Sa'di",
+      "author": "Saddi",
+      "language": "arabic",
+      "verifiedSamples": [
+        {
+          "key": "1:1",
+          "chars": 719
+        },
+        {
+          "key": "2:255",
+          "chars": 2881
+        },
+        {
+          "key": "112:1",
+          "chars": 225
+        }
+      ]
+    },
+    {
+      "id": 168,
+      "name": "Ma'arif al-Qur'an",
+      "originalName": "Ma'arif al-Qur'an",
+      "author": "Mufti Muhammad Shafi",
+      "language": "english",
+      "verifiedSamples": [
+        {
+          "key": "1:1",
+          "chars": 15629
+        },
+        {
+          "key": "2:255",
+          "chars": 10397
+        },
+        {
+          "key": "112:1",
+          "chars": 3543
+        }
+      ]
+    },
+    {
+      "id": 817,
+      "name": "Tazkirul Quran",
+      "originalName": "Tazkirul Quran(Maulana Wahiduddin Khan)",
+      "author": "Maulana Wahid Uddin Khan",
+      "language": "english",
+      "verifiedSamples": [
+        {
+          "key": "1:1",
+          "chars": 460
+        },
+        {
+          "key": "2:255",
+          "chars": 973
+        },
+        {
+          "key": "112:1",
+          "chars": 1112
+        }
+      ]
+    }
+  ]
+}

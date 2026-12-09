@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-08T19:16:57.817Z",
+  "text": {
+    "provider": "Quran.com API v4",
+    "endpoint": "https://api.quran.com/api/v4/verses/by_chapter/{n}?fields=text_uthmani,hizb_number,rub_el_hizb_number,sajdah_number",
+    "edition": "Uthmani (KFGQPC / Madinah-mushaf rasm, as served by Quran.com)"
+  },
+  "structure": {
+    "provider": "AlQuran Cloud API",
+    "endpoint": "https://api.alquran.cloud/v1/quran/quran-uthmani",
+    "note": "Per-ayah page (1-604, Madinah mushaf) and juz (1-30) references, plus the Tanzil Uthmani text used for cross-checking"
+  },
+  "chapters": {
+    "provider": "Quran.com API v4",
+    "endpoint": "https://api.quran.com/api/v4/chapters"
+  },
+  "verification": {
+    "ayahCount": 6236,
+    "surahCount": 114,
+    "pages": 604,
+    "juz": 30,
+    "hizb": 60,
+    "crossCheckedVerses": 6236,
+    "letterSkeletonIdentical": 6231,
+    "knownOrthographicDifferences": [
+      "2:181",
+      "8:6",
+      "12:39",
+      "12:41",
+      "13:37"
+    ],
+    "chapterPageRangesMatched": 114
+  },
+  "textSha256": "43b3d84c026268bff6a9adab6ee1e40c3b8b7eae778fa362443d17febbc11763",
+  "bytes": 1725695
+}

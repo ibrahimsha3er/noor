@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-08T19:40:03.900Z",
+  "work": "حصن المسلم — Hisn al-Muslim",
+  "author": "سعيد بن علي بن وهف القحطاني — Sa'id b. Ali b. Wahf al-Qahtani",
+  "publisher": "hisnmuslim.com (official API)",
+  "endpoints": {
+    "index": "https://www.hisnmuslim.com/api/ar/husn_ar.json",
+    "chapter": "https://www.hisnmuslim.com/api/ar/{id}.json"
+  },
+  "counts": {
+    "chapters": 127,
+    "items": 261
+  },
+  "textSha256": "fd0388e90ff5ce0d8fd1f8741c32ef9c3f15cbf1a13a093733a20c5e6c78436d",
+  "rules": [
+    "Arabic text is stored exactly as delivered by the source; nothing is added, shortened or paraphrased.",
+    "Chapters with no usable text are dropped instead of shown empty.",
+    "Audio links are the source's own files, upgraded to https only."
+  ]
+}
