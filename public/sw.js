@@ -1,5 +1,5 @@
 /* NOOR service worker: app shell, last-read pages, and downloaded recitation. */
-const VERSION = "noor-v2";
+const VERSION = "noor-v3";
 const AUDIO_CACHE = "noor-audio-v1";
 const AUDIO_HOSTS = ["verses.quran.com", "mirrors.quranicaudio.com"];
 const PRECACHE = ["/ar", "/en", "/ar/quran", "/ar/offline", "/en/offline", "/icon-192.png", "/icon-512.png", "/manifest.webmanifest"];
