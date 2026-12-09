@@ -14,14 +14,19 @@ import type { NextConfig } from "next";
  * (Quran.com for audio resolution, Supabase for accounts and sync) plus their
  * audio CDNs.
  */
+// Recitation files come from Quran.com's CDN (mirror: quranicaudio.com). They must be in
+// BOTH directives: media-src for the <audio> element, and connect-src because the service
+// worker re-fetches audio and Chrome checks that fetch against the page's connect-src.
+const AUDIO_HOSTS = ["https://verses.quran.com", "https://mirrors.quranicaudio.com"];
+
 const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self' https://api.quran.com https://hadeethenc.com https://*.supabase.co wss://*.supabase.co",
-  "media-src 'self' blob: https:",
+  `connect-src 'self' https://api.quran.com https://hadeethenc.com https://*.supabase.co wss://*.supabase.co ${AUDIO_HOSTS.join(" ")}`,
+  `media-src 'self' blob: ${AUDIO_HOSTS.join(" ")}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
