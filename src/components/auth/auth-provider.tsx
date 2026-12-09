@@ -7,7 +7,23 @@ import { SYNC_META_KEY, isSettingKey, isSyncTriggerKey, readSyncMeta, syncApplyi
 
 export type AccountUser = { id: string; email: string | null; name: string | null; avatarUrl: string | null };
 
-type SignInResult = { ok: boolean; error?: string };
+export type AuthIssue = "expired-link" | "rate-limit" | "invalid-email" | "send-failed";
+
+type SignInResult = { ok: boolean; error?: string; issue?: AuthIssue };
+
+// A magic link that has expired or was already used comes back in the URL
+// fragment (implicit flow). Read it before the Supabase client consumes the
+// fragment, so the account page can say what actually happened instead of
+// silently showing the sign-in form again.
+const initialLinkIssue: AuthIssue | null = (() => {
+  if (typeof window === "undefined") return null;
+  const raw = window.location.hash.startsWith("#") ? window.location.hash.slice(1) : window.location.search.slice(1);
+  const params = new URLSearchParams(raw);
+  const code = params.get("error_code") ?? params.get("error");
+  if (!code) return null;
+  const description = params.get("error_description") ?? "";
+  return code === "otp_expired" || /expired/i.test(description) ? "expired-link" : "send-failed";
+})();
 
 type AuthContextValue = {
   ready: boolean;
@@ -17,6 +33,7 @@ type AuthContextValue = {
   syncing: boolean;
   lastSyncAt: number | null;
   lastError: string | null;
+  linkIssue: AuthIssue | null;
   sync: () => Promise<void>;
   signInWithGoogle: () => Promise<SignInResult>;
   signInWithEmail: (email: string) => Promise<SignInResult>;
@@ -34,6 +51,7 @@ function toAccountUser(user: User): AccountUser {
 
 export function AuthProvider({ lang, children }: { lang: string; children: ReactNode }) {
   const [ready, setReady] = useState(false);
+  const [linkIssue] = useState<AuthIssue | null>(initialLinkIssue);
   const [user, setUser] = useState<AccountUser | null>(null);
   const [syncing, setSyncing] = useState(false);
   const [meta, setMeta] = useState<{ lastSyncAt: number | null; lastError: string | null }>({ lastSyncAt: null, lastError: null });
@@ -43,6 +61,11 @@ export function AuthProvider({ lang, children }: { lang: string; children: React
   const userIdRef = useRef<string | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const configured = supabaseConfigured();
+
+  useEffect(() => {
+    if (!initialLinkIssue) return;
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  }, []);
 
   const runSync = useCallback(async () => {
     const id = userIdRef.current;
@@ -150,7 +173,14 @@ export function AuthProvider({ lang, children }: { lang: string; children: React
         email,
         options: { emailRedirectTo: `${window.location.origin}/${lang}/account` },
       });
-      return error ? { ok: false, error: error.message } : { ok: true };
+      if (!error) return { ok: true };
+      const message = error.message.toLowerCase();
+      const issue: AuthIssue = message.includes("rate limit")
+        ? "rate-limit"
+        : message.includes("email") && message.includes("invalid")
+          ? "invalid-email"
+          : "send-failed";
+      return { ok: false, error: error.message, issue };
     },
     [lang],
   );
@@ -171,12 +201,13 @@ export function AuthProvider({ lang, children }: { lang: string; children: React
       syncing,
       lastSyncAt: meta.lastSyncAt,
       lastError: meta.lastError,
+      linkIssue,
       sync: runSync,
       signInWithGoogle,
       signInWithEmail,
       signOut,
     }),
-    [ready, configured, googleEnabled, user, syncing, meta.lastSyncAt, meta.lastError, runSync, signInWithGoogle, signInWithEmail, signOut],
+    [ready, configured, googleEnabled, user, syncing, meta.lastSyncAt, meta.lastError, linkIssue, runSync, signInWithGoogle, signInWithEmail, signOut],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

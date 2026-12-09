@@ -2,9 +2,12 @@
 
 import { CloudOff, LogOut, Mail, RefreshCw, ShieldCheck, UserRound } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useAuth } from "@/components/auth/auth-provider";
+import { useAuth, type AuthIssue } from "@/components/auth/auth-provider";
 import { getDict, type Locale } from "@/lib/i18n";
 import { readBookmarks, readReadingDays, readReadingLog } from "@/lib/storage";
+
+// Every new link invalidates the previous one, so stop people asking twice.
+const RESEND_SECONDS = 60;
 
 function formatStamp(value: number, lang: Locale): string {
   return new Date(value).toLocaleString(lang === "ar" ? "ar-EG" : "en-GB", {
@@ -18,7 +21,8 @@ export function AccountPanel({ lang }: { lang: Locale }) {
   const auth = useAuth();
   const [email, setEmail] = useState("");
   const [emailSent, setEmailSent] = useState(false);
-  const [emailError, setEmailError] = useState(false);
+  const [emailIssue, setEmailIssue] = useState<AuthIssue | null>(null);
+  const [cooldown, setCooldown] = useState(0);
   const [googleError, setGoogleError] = useState(false);
   const [busy, setBusy] = useState(false);
   const [counts, setCounts] = useState({ favourites: 0, days: 0, surahs: 0 });
@@ -35,14 +39,25 @@ export function AccountPanel({ lang }: { lang: Locale }) {
     return () => window.removeEventListener("noor:storage", read);
   }, []);
 
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const timer = setTimeout(() => setCooldown((value) => Math.max(0, value - 1)), 1000);
+    return () => clearTimeout(timer);
+  }, [cooldown]);
+
   const sendLink = async () => {
-    if (!email.trim()) return;
+    if (!email.trim() || cooldown > 0) return;
     setBusy(true);
-    setEmailError(false);
+    setEmailIssue(null);
     const result = await auth.signInWithEmail(email.trim());
     setBusy(false);
-    if (result.ok) setEmailSent(true);
-    else setEmailError(true);
+    if (result.ok) {
+      setEmailSent(true);
+      setCooldown(RESEND_SECONDS);
+    } else {
+      setEmailSent(false);
+      setEmailIssue(result.issue ?? "send-failed");
+    }
   };
 
   const google = async () => {
@@ -165,7 +180,7 @@ export function AccountPanel({ lang }: { lang: Locale }) {
                     onChange={(event) => {
                       setEmail(event.target.value);
                       setEmailSent(false);
-                      setEmailError(false);
+                      setEmailIssue(null);
                     }}
                     placeholder={t["account.emailPlaceholder"]}
                     className="w-full rounded-full border border-border bg-surface-2 py-2.5 pe-3 ps-9 text-[13px] outline-none focus:border-primary"
@@ -174,14 +189,30 @@ export function AccountPanel({ lang }: { lang: Locale }) {
                 <button
                   type="button"
                   onClick={() => void sendLink()}
-                  disabled={busy || !email.trim() || !auth.ready}
+                  disabled={busy || !email.trim() || !auth.ready || cooldown > 0}
                   className="rounded-full bg-primary px-4 py-2.5 text-[12.5px] font-medium text-primary-foreground transition-opacity disabled:opacity-50"
                 >
                   {t["account.emailButton"]}
                 </button>
               </div>
+              {auth.linkIssue === "expired-link" && !emailSent && (
+                <p className="mt-2 text-[12px] leading-relaxed text-gold">{t["account.linkExpired"]}</p>
+              )}
               {emailSent && <p className="mt-2 text-[12px] leading-relaxed text-primary">{t["account.emailSent"]}</p>}
-              {emailError && <p className="mt-2 text-[12px] leading-relaxed text-gold">{t["account.emailError"]}</p>}
+              {cooldown > 0 && (
+                <p className="mt-2 text-[12px] leading-relaxed text-muted">
+                  {t["account.emailCooldown"].replace("{seconds}", String(cooldown))}
+                </p>
+              )}
+              {emailIssue && (
+                <p className="mt-2 text-[12px] leading-relaxed text-gold">
+                  {emailIssue === "rate-limit"
+                    ? t["account.emailRateLimited"]
+                    : emailIssue === "invalid-email"
+                      ? t["account.emailInvalid"]
+                      : t["account.emailError"]}
+                </p>
+              )}
             </div>
           </div>
         )}
